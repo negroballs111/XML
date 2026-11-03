@@ -1,1 +1,18 @@
 //Image file
+10.
+
+	</xs:complexType>
+	
+	<xs:element name="image" type="addressType"/>
+	<xs:element name="link" type="addressType"/>
+
+</xs:schema>
+
+
+<xs:element name="name" type="xs:string" />			<!--lokalna deklaracja elementu name, który jest typu wbudowanego string-->
+						<xs:element name="description" type="xs:string"/>	<!--lokalna deklaracja elementu description, który jest typu wbudowanego string-->
+
+						<xs:element ref="image" minOccurs="0" maxOccurs="unbounded"/>
+						<xs:element ref="link" minOccurs="0" maxOccurs="unbounded"/>
+
+					</xs:sequence>
