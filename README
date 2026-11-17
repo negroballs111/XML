@@ -1,121 +1,180 @@
-//Image file
-10.
 
-	</xs:complexType>
+2.	HH0.xslt
+
+	<xsl:template match="person">
+		<p>
+			<xsl:value-of select="name"/>
+			<xsl:text> </xsl:text>
+			<xsl:value-of select="surname"/>
+		</p>
+	</xsl:template>
+
+5.	HH.xml
+[tp pg]/////////////////////////////
+
+	<author>
+		<name>student's name</name>
+		<surname>student's surname </surname>
+	</author>
+
+	HH.xslt
+
+	<xsl:template match="author">
+		Copyright 2022, 
+		<xsl:value-of select="normalize-space(name)"/>
+		<xsl:text> </xsl:text>
+		<xsl:value-of select="normalize-space(surname)"/>
+	</xsl:template>
+
+6.	HH.xslt
+[bttm]
+	<xsl:template name="menu">
+		<nav>
+			<ul>
+				<li>
+					<a href="#scientists">Scientists</a>
+				</li>
+				<li>
+					<a href="#systems">Systems</a>
+				</li>
+			</ul>
+		</nav>
+	</xsl:template>
+
+///////////////////////////////
+
+					<!-- menu do poruszania w obrębie strony -->
+					<xsl:call-template name="menu"/>
+					<!-- menu for moving within a page -->
+8.	HH.xslt
+[bttm]
+	<xsl:template match="system">
+		<h3>
+			<xsl:value-of select="name"/>
+		</h3>
+		<p>
+			<xsl:value-of select="normalize-space(description)"/>
+		</p>
+	</xsl:template>
+
+/////////////////////////
+
+						<!-- a place for information about hypertext systems -->
+						<xsl:apply-templates select="hypertext/systemList/system"/>
+
+9.	HH.xslt
+
+<xsl:template match="link">
+    <li>
+        <a href="{@source}" target="_blank"><xsl:value-of select="."/></a>
+    </li>
+</xsl:template>
+
+//////////////////////////////////////
+
+		<p>
+			<xsl:value-of select="normalize-space(description)"/>
+		</p>
+
+		<ul>
+			<xsl:apply-templates select="link"/>
+		</ul>
+
+	</xsl:template>
+
+11.	HH.xslt				+	People
+
+	<xsl:template match="person">
+		<h3>
+			<xsl:value-of select="name"/>
+			<xsl:text> </xsl:text>
+			<xsl:value-of select="surname"/>
+		</h3>
+		<p>
+			Date of birth: <xsl:value-of select="birth"/>
+		</p>
+		<xsl:if test="@alive='no'">
+			<p>
+				Date of death: <xsl:value-of select="death"/>
+			</p>
+		</xsl:if>
+	</xsl:template>
+
+/////////////////////////////////////////////////////////////////
+
+						<!-- a place for information about hypertext scientists -->
+						<xsl:apply-templates select="hypertext/people/person"/>
+
+12.	HH.xslt
+
+<xsl:template match="image">
+    <img class="right" src="{@source}" alt="{.}" title="{.}"/>
+</xsl:template>
+
+/////////////////////////////////////////////////////////////////////////
+
+	<xsl:value-of select="surname"/>
+</h3>
+
+<xsl:apply-templates select="image"/>
+
+<p>
+	Date of birth: <xsl:value-of select="birth"/>
+
+13.	HH.xslt
+
+	<xsl:if test="@alive='no'">
+		<p>
+			Date of death: <xsl:value-of select="death"/>
+		</p>
+	</xsl:if>
 	
-	<xs:element name="image" type="addressType"/>
-	<xs:element name="link" type="addressType"/>
+	<ul>
+		<xsl:apply-templates select="link"/>
+	</ul>
 
-</xs:schema>
-////////////////////////////////////////
-////////////////////////////////////////
-<xs:element name="name" type="xs:string" />			<!--lokalna deklaracja elementu name, który jest typu wbudowanego string-->
-						<xs:element name="description" type="xs:string"/>	<!--lokalna deklaracja elementu description, który jest typu wbudowanego string-->
+</xsl:template>
 
-						<xs:element ref="image" minOccurs="0" maxOccurs="unbounded"/>
-						<xs:element ref="link" minOccurs="0" maxOccurs="unbounded"/>
+15.	HH.xslt
+		<xsl:if test="@alive='no'">
+			<p>
+				Date of death: <xsl:value-of select="death"/>
+			</p>
 
-					</xs:sequence>
+<xsl:if test="achievementList/achievement">
+    <h4>Achievements</h4>
+    <xsl:for-each select="achievementList/achievement">
+        <xsl:sort select="title" order="ascending"/>
+        <h5>
+            <xsl:number value="position()" format="1. "/>
+            <xsl:value-of select="title"/>
+        </h5>
+        <p><xsl:value-of select="normalize-space(description)"/></p>
+        <xsl:apply-templates select="image"/>
+        <xsl:if test="link">
+            <ul><xsl:apply-templates select="link"/></ul>
+        </xsl:if>
+    </xsl:for-each>
+</xsl:if>
 
-11.
-<xs:simpleType name="shortStringType">
-		<xs:restriction base="xs:string">
-			<xs:minLength value="1"/>
-			<xs:maxLength value="30"/>
-		</xs:restriction>
-	</xs:simpleType>
+16.	HH.xslt
 
-	<xs:simpleType name="longStringType">
-		<xs:restriction base="xs:string">
-			<xs:maxLength value="70"/>
-		</xs:restriction>
-	</xs:simpleType>
+		<ul>
+			<xsl:apply-templates select="link"/>
+		</ul>
+XXXXXXXXXXXXXXXXXXX FROM	TO	XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
-</xs:schema>
-/////////////////////////////////////////////////////
-13.
-</xs:element>
+		<p>
+			<xsl:apply-templates select="link[not(position()=last())]"/>
+		</p>
 
-			<xs:element name="people" type="peopleType" minOccurs="0"/>
+18.	HH2.xslt
 
-			<xs:element name="systems" type="systemsType" minOccurs="0"/>	<!--lokalna deklaracja elementu systems, który jest typu złożonego zdefiniowanego globalnie-->
-		</xs:sequence>
-////////////////////////////////////////////////////////
-</xs:complexType>
+<xsl:element name="webpages">
 
-<xs:complexType name="peopleType">
-	<xs:sequence>
-		<xs:element name="person" type="personType" maxOccurs="unbounded"/>
-	</xs:sequence>
-</xs:complexType>
+<xsl:element name="student">
+<xsl:attribute name="name">
+<xsl:value-of select="normalize-space(hypertext/author/name)"/>
+</xsl:attribute>
 
-<xs:complexType name="personType">
-		<xs:sequence>
-			<xs:element name="name" type="shortStringType"/>
-			<xs:element name="surname" type="shortStringType"/>
-			<xs:element name="birth" type="xs:gYear"/>
-			<xs:element name="death" type="xs:gYear" minOccurs="0"/>
-			<xs:element name="about" type="xs:string"/>
-			<xs:element ref="image" minOccurs="0" maxOccurs="unbounded"/>
-			<xs:element ref="link" minOccurs="0" maxOccurs="unbounded"/>
-		</xs:sequence>
-		<xs:attribute name="alive" use="required">
-			<xs:simpleType>
-				<xs:restriction base="xs:string">
-					<xs:enumeration value="yes"/>
-					<xs:enumeration value="no"/>
-				</xs:restriction>
-			</xs:simpleType>
-		</xs:attribute>
-	</xs:complexType>
-
-<!-- typ systemsType jest typem złożonym zdefiniowanym globalnie i został użyty w deklaracji elementu systems -->
-<xs:complexType name="systemsType">
-15.
-<xs:complexType name="achievementType">
-		<xs:sequence>
-			<xs:element name="title" type="longStringType"/>
-			<xs:element name="description" type="xs:string"/>
-			<xs:element ref="image" minOccurs="0" maxOccurs="unbounded"/>
-			<xs:element ref="link" minOccurs="0" maxOccurs="unbounded"/>
-		</xs:sequence>
-		<xs:attribute name="n" type="xs:positiveInteger" use="required"/>
-	</xs:complexType>
-16.
-<xs:simpleType name="definitionType">
-    <xs:restriction base="xs:string">
-        <xs:minLength value="15"/>
-    </xs:restriction>
-</xs:simpleType>
-
-<xs:element name="definition" type="definitionType" />
-17.
-<xs:complexType name="personType">
-		<xs:complexContent>
-			<xs:extension base="authorType">
-				<xs:sequence>
-					<xs:element name="birth" type="xs:gYear"/>
-					<xs:element name="death" type="xs:gYear" minOccurs="0"/>
-					<xs:element name="about" type="xs:string"/>
-					<xs:element ref="image" minOccurs="0" maxOccurs="unbounded"/>
-					<xs:element ref="link" minOccurs="0" maxOccurs="unbounded"/>
-					<!-- Lokalna deklaracja elementu achievementsList -->
-					<xs:element name="achievementsList" minOccurs="0">
-						<xs:complexType>
-							<xs:sequence>
-								<xs:element name="achievement" type="achievementType" maxOccurs="unbounded"/>
-							</xs:sequence>
-						</xs:complexType>
-					</xs:element>
-				</xs:sequence>
-				<xs:attribute name="alive" use="required">
-					<xs:simpleType>
-						<xs:restriction base="xs:string">
-							<xs:enumeration value="yes"/>
-							<xs:enumeration value="no"/>
-						</xs:restriction>
-					</xs:simpleType>
-				</xs:attribute>
-			</xs:extension>
-		</xs:complexContent>
-	</xs:complexType>
+<xsl:attribute name="surname">
