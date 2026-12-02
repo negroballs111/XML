@@ -1,180 +1,71 @@
+1.
 
-2.	HH0.xslt
+{
+  "pokemon": {
+    "name": "Pikachu",
+    "type": "electric",
+    "hp": 35,
+    "abilities": {
+      "ability": [
+        "static",
+        "lightning-rod"
+      ]
+    }
+  }
+}
 
-	<xsl:template match="person">
-		<p>
-			<xsl:value-of select="name"/>
-			<xsl:text> </xsl:text>
-			<xsl:value-of select="surname"/>
-		</p>
-	</xsl:template>
+3.
 
-5.	HH.xml
-[tp pg]/////////////////////////////
+{
+  "pokemon": {
+    "name": "Pikachu",
+    "type": "electric",
+    "hp": 45,
+    "abilities": {
+      "ability": [
+        "static",
+        "lightning-rod"
+      ]
+    },
 
-	<author>
-		<name>student's name</name>
-		<surname>student's surname </surname>
-	</author>
+    "category": "mouse-pokemon",
+    "stats": {
+      "attack": 55,
+      "defense": 40,
+      "speed": 90
+    }
 
-	HH.xslt
+  }
+}
 
-	<xsl:template match="author">
-		Copyright 2022, 
-		<xsl:value-of select="normalize-space(name)"/>
-		<xsl:text> </xsl:text>
-		<xsl:value-of select="normalize-space(surname)"/>
-	</xsl:template>
+11.
 
-6.	HH.xslt
-[bttm]
-	<xsl:template name="menu">
-		<nav>
-			<ul>
-				<li>
-					<a href="#scientists">Scientists</a>
-				</li>
-				<li>
-					<a href="#systems">Systems</a>
-				</li>
-			</ul>
-		</nav>
-	</xsl:template>
-
-///////////////////////////////
-
-					<!-- menu do poruszania w obrębie strony -->
-					<xsl:call-template name="menu"/>
-					<!-- menu for moving within a page -->
-8.	HH.xslt
-[bttm]
-	<xsl:template match="system">
-		<h3>
-			<xsl:value-of select="name"/>
-		</h3>
-		<p>
-			<xsl:value-of select="normalize-space(description)"/>
-		</p>
-	</xsl:template>
-
-/////////////////////////
-
-						<!-- a place for information about hypertext systems -->
-						<xsl:apply-templates select="hypertext/systemList/system"/>
-
-9.	HH.xslt
-
-<xsl:template match="link">
-    <li>
-        <a href="{@source}" target="_blank"><xsl:value-of select="."/></a>
-    </li>
-</xsl:template>
-
-//////////////////////////////////////
-
-		<p>
-			<xsl:value-of select="normalize-space(description)"/>
-		</p>
-
-		<ul>
-			<xsl:apply-templates select="link"/>
-		</ul>
-
-	</xsl:template>
-
-11.	HH.xslt				+	People
-
-	<xsl:template match="person">
-		<h3>
-			<xsl:value-of select="name"/>
-			<xsl:text> </xsl:text>
-			<xsl:value-of select="surname"/>
-		</h3>
-		<p>
-			Date of birth: <xsl:value-of select="birth"/>
-		</p>
-		<xsl:if test="@alive='no'">
-			<p>
-				Date of death: <xsl:value-of select="death"/>
-			</p>
-		</xsl:if>
-	</xsl:template>
-
-/////////////////////////////////////////////////////////////////
-
-						<!-- a place for information about hypertext scientists -->
-						<xsl:apply-templates select="hypertext/people/person"/>
-
-12.	HH.xslt
-
-<xsl:template match="image">
-    <img class="right" src="{@source}" alt="{.}" title="{.}"/>
-</xsl:template>
-
-/////////////////////////////////////////////////////////////////////////
-
-	<xsl:value-of select="surname"/>
-</h3>
-
-<xsl:apply-templates select="image"/>
-
-<p>
-	Date of birth: <xsl:value-of select="birth"/>
-
-13.	HH.xslt
-
-	<xsl:if test="@alive='no'">
-		<p>
-			Date of death: <xsl:value-of select="death"/>
-		</p>
-	</xsl:if>
-	
-	<ul>
-		<xsl:apply-templates select="link"/>
-	</ul>
-
-</xsl:template>
-
-15.	HH.xslt
-		<xsl:if test="@alive='no'">
-			<p>
-				Date of death: <xsl:value-of select="death"/>
-			</p>
-
-<xsl:if test="achievementList/achievement">
-    <h4>Achievements</h4>
-    <xsl:for-each select="achievementList/achievement">
-        <xsl:sort select="title" order="ascending"/>
-        <h5>
-            <xsl:number value="position()" format="1. "/>
-            <xsl:value-of select="title"/>
-        </h5>
-        <p><xsl:value-of select="normalize-space(description)"/></p>
-        <xsl:apply-templates select="image"/>
-        <xsl:if test="link">
-            <ul><xsl:apply-templates select="link"/></ul>
-        </xsl:if>
-    </xsl:for-each>
-</xsl:if>
-
-16.	HH.xslt
-
-		<ul>
-			<xsl:apply-templates select="link"/>
-		</ul>
-XXXXXXXXXXXXXXXXXXX FROM	TO	XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-
-		<p>
-			<xsl:apply-templates select="link[not(position()=last())]"/>
-		</p>
-
-18.	HH2.xslt
-
-<xsl:element name="webpages">
-
-<xsl:element name="student">
-<xsl:attribute name="name">
-<xsl:value-of select="normalize-space(hypertext/author/name)"/>
-</xsl:attribute>
-
-<xsl:attribute name="surname">
+<?xml version="1.0" encoding="utf-8"?>
+<pokemon>
+  <name>charmander</name>
+  <height>6</height>
+  <weight>85</weight>
+  <types>
+    <slot>1</slot>
+    <name>fire</name>
+  </types>
+  <stats>
+    <base_stat>39</base_stat>
+    <effort>0</effort>
+    <stat>
+      <name>hp</name>
+      <url>https://pokeapi.co/api/v2/stat/1/</url>
+    </stat>
+  </stats>
+  <stats>
+    <base_stat>52</base_stat>
+    <effort>0</effort>
+    <stat>
+      <name>attack</name>
+      <url>https://pokeapi.co/api/v2/stat/2/</url>
+    </stat>
+  </stats>
+  <sprites>
+    <front_default>https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png</front_default>
+  </sprites>
+</pokemon>
